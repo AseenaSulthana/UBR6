@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Unbound3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #fff; /* default for dark */
+        }
+        
+        .light-theme {
+            background: #f8f9fa !important;
+            color: #1f2937 !important; /* override for light */
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #000000,rgb(19, 18, 18),rgb(20, 20, 20), #0a0a0a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        /* THEME: #A244FF as primary accent, gradients, backgrounds, borders, hovers, etc. */
+        
+        .light-theme .product-card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .light-theme .product-card:hover {
+            border-color: #A244FF !important;
+            box-shadow: 0 4px 12px rgba(162, 68, 255, 0.15) !important;
+        }
+        
+        .light-theme .text-gray-300 {
+            color: #374151 !important;
+        }
+        
+        .light-theme .text-gray-400 {
+            color: #6b7280 !important;
+        }
+        
+        .light-theme .text-white {
+            color: #1f2937 !important;
+        }
+        
+        .light-theme .bg-black {
+            background: #ffffff !important;
+        }
+        
+        .light-theme .bg-gray-900 {
+            background: #f3f4f6 !important;
+        }
+        
+        .light-theme .border-gray-800 {
+            border-color: #e5e7eb !important;
+        }
+        
+        .light-theme .professional-btn {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border: 1px solid #A244FF !important;
+            color: #ffffff !important;
+        }
+        
+        .light-theme .professional-btn:hover {
+            background: linear-gradient(135deg, #7C1FFF 0%, #5B21B6 100%) !important;
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3) !important;
+        }
+        
+        .light-theme .card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .light-theme .nav-item {
+            background: transparent !important;
+            border: none !important;
+            color: inherit !important;
+        }
+        
+        .light-theme .nav-item:hover,
+        .light-theme .nav-item.active {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%) !important;
+            border-color: #A244FF !important;
+            color: #ffffff !important;
+            transform: translateX(5px) !important;
+        }
+
+        /* Light theme form styling */
+        .light-theme .form-section {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            color: #1f2937 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .light-theme .input-field {
+            background: #f9fafb !important;
+            border: 1px solid #d1d5db !important;
+            color: #1f2937 !important;
+        }
+
+        .light-theme .input-field:focus {
+            border-color: #A244FF !important;
+            box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.1) !important;
+        }
+
+        .light-theme .form-group label {
+            color: #374151 !important;
+        }
+
+        .light-theme h2 {
+            color: #1f2937 !important;
+        }
+
+        .light-theme h3 {
+            color: #1f2937 !important;
+        }
+
+        .light-theme h4 {
+            color: #1f2937 !important;
+        }
+
+        /* Light theme for nested form containers */
+        .light-theme .bg-gray-800 {
+            background: #d8dbdf !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #1f2937 !important;
+        }
+
+        /* Profile photo styling */
+        .profile-photo-container {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .profile-photo-container:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+        }
+
+        .light-theme .profile-photo-container {
+            border-color: #A244FF !important;
+        }
+
+        .upload-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(162, 68, 255, 0.3);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .upload-progress.active {
+            transform: scaleX(1);
+        }
+
+        .brand-3d {
+            color: #A244FF;
+        }
+        
+        .sidebar {
+            background: rgba(17, 24, 39, 0.8);
+            border-right: 1px solid rgba(17, 24, 39, 0.8);
+        }
+        
+        .card {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(162,68,255,0.2);
+        }
+        
+        .professional-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #A244FF;
+            border-left: 4px solid #A244FF;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .professional-btn:hover {
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+            box-shadow: 0 8px 25px rgba(162, 68, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item {
+            background: transparent;
+            border: 1px solid transparent;
+            border-left: 4px solid transparent;
+            color: #d1d5db;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            margin: 4px 0;
+            text-decoration: none;
+        }
+        
+        .nav-item:hover {
+            background: rgba(162,68,255,0.1);
+            border-color: rgba(162,68,255,0.3);
+            border-left-color: #A244FF;
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-color: #A244FF;
+            border-left-color: #A244FF;
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+        
+        .input-field {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(162,68,255,0.3);
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #A244FF;
+            box-shadow: 0 0 0 3px rgba(162, 68, 255, 0.1);
+        }
+        
+        .form-section {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(162,68,255,0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #d1d5db;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Theme Toggle Switch Styles */
+        .theme-toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+
+        .theme-label {
+            color: white;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .light-theme .theme-label {
+            color: #1f2937;
+        }
+
+        .theme-toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .toggle-track {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 15px;
+            border: 2px solid #A244FF;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .light-theme .toggle-track {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-color: #A244FF;
+        }
+
+        .light-theme .sidebar {
+            background: #dee2e6 !important;
+            border-right: 1px solid #dee2e6 !important;
+        }
+
+        .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #A244FF 0%, #7C1FFF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            transform: translateX(0);
+        }
+
+        .light-theme .toggle-thumb {
+            transform: translateX(28px);
+        }
+
+        .sun-icon, .moon-icon {
+            font-size: 10px;
+            color: white;
+            position: absolute;
+            transition: opacity 0.3s ease;
+        }
+
+        .sun-icon {
+            opacity: 0;
+        }
+
+        .moon-icon {
+            opacity: 1;
+        }
+
+        .light-theme .sun-icon {
+            opacity: 1;
+        }
+
+        .light-theme .moon-icon {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 sidebar">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex text-2xl items-center justify-center space-x-2 p-7">
+                <a href="{{ url_for('index') }}" class="text-3xl font-bold" style="text-decoration: none;">
+                    Unbound<span class="brand-3d">3D</span>
+                </a>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="flex-1 p-8">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="{{ client_dashboard_url() }}" class="nav-item">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/projects" class="nav-item">
+                            <i class="fas fa-folder"></i>
+                            <span>My Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/upload" class="nav-item">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload Files</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/orders" class="nav-item">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/profile" class="nav-item active">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/community" class="nav-item">
+                            <i class="fas fa-users"></i>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Theme Toggle Button -->
+                <div class="mt-6">
+                    <div class="theme-toggle-container">
+                        <span class="theme-label">Theme</span>
+                        <div class="theme-toggle-switch" onclick="toggleTheme()">
+                            <div class="toggle-track">
+                                <div class="toggle-thumb">
+                                    <i class="fas fa-sun sun-icon"></i>
+                                    <i class="fas fa-moon moon-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- User Profile -->
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user" style="color: #ffffff;"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium" id="userName">{{ user_name }}</p>
+                        <p class="text-sm text-gray-400">Client</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="mt-4 w-full bg-red-600 hover:bg-red-700 py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="ml-64 p-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold mb-2">User Profile</h1>
+            <p class="text-gray-400">Manage your personal information and preferences</p>
+        </div>
+        
+        <!-- Profile Form -->
+        <div class="max-w-4xl">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h2 class="text-xl font-bold mb-6 text-white">Personal Information</h2>
+                
+                <!-- Profile Layout: Left side (Photo + Name) and Right side (Details) -->
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Left Side: Photo, Name, and Designation -->
+                    <div class="flex flex-col items-center lg:w-1/3">
+                        <!-- Profile Photo Section -->
+                        <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-purple-500 mb-4 bg-gray-700 flex items-center justify-center profile-photo-container">
+                            <img id="profileImage" src="{{ user_data.profile_photo if user_data and user_data.profile_photo else '' }}" 
+                                 alt="Profile Photo" class="w-full h-full object-cover {{ 'hidden' if not (user_data and user_data.profile_photo) else '' }}">
+                            <i id="defaultIcon" class="fas fa-user text-4xl text-gray-400 {{ 'hidden' if user_data and user_data.profile_photo else '' }}"></i>
+                        </div>
+                        
+                        <!-- Name and Designation below photo -->
+                        <div class="mb-4 text-center">
+                            <h3 class="text-2xl font-bold text-white mb-1" id="displayName">
+                                {{ user_data.first_name if user_data and user_data.first_name else 'Your Name' }}
+                                {{ user_data.last_name if user_data and user_data.last_name else '' }}
+                            </h3>
+                            <p class="text-lg text-gray-300" id="displayDesignation">
+                                {{ user_data.job_title if user_data and user_data.job_title else 'Client' }}
+                            </p>
+                            <p class="text-sm text-gray-400" id="displayCompany">
+                                {{ user_data.company if user_data and user_data.company else '' }}
+                            </p>
+                        </div>
+                        
+                        <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)">
+                        <button type="button" onclick="document.getElementById('profilePhotoInput').click()" 
+                                class="professional-btn text-sm">
+                            <i class="fas fa-camera mr-2"></i>
+                            Change Photo
+                        </button>
+                        <p class="text-xs text-gray-400 mt-2 text-center">Supports: JPG, PNG, GIF, WEBP<br>Max size: 5MB</p>
+                    </div>
+                    
+                    <!-- Right Side: Editable Details in Table Format -->
+                    <div class="lg:w-2/3">
+                        <form id="profileForm" enctype="multipart/form-data">
+                            <div class="bg-gray-800 rounded-lg p-6">
+                                <h4 class="text-lg font-semibold text-white mb-4">Personal Details</h4>
+                                <div class="space-y-4">
+                                    <!-- Personal Information Table -->
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label for="firstName" class="text-sm font-medium text-gray-300">First Name</label>
+                                            <input type="text" id="firstName" name="firstName" class="input-field mt-1" 
+                                                   value="{{ user_data.first_name if user_data else '' }}" 
+                                                   onchange="updateDisplayName()">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="lastName" class="text-sm font-medium text-gray-300">Last Name</label>
+                                            <input type="text" id="lastName" name="lastName" class="input-field mt-1" 
+                                                   value="{{ user_data.last_name if user_data else '' }}"
+                                                   onchange="updateDisplayName()">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="email" class="text-sm font-medium text-gray-300">Email Address</label>
+                                            <input type="email" id="email" name="email" class="input-field mt-1" 
+                                                   value="{{ user_data.email if user_data else '' }}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="phone" class="text-sm font-medium text-gray-300">Phone Number</label>
+                                            <input type="tel" id="phone" name="phone" class="input-field mt-1" 
+                                                   value="{{ user_data.phone if user_data else '' }}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="jobTitle" class="text-sm font-medium text-gray-300">Job Title</label>
+                                            <input type="text" id="jobTitle" name="jobTitle" class="input-field mt-1" 
+                                                   value="{{ user_data.job_title if user_data else '' }}"
+                                                   onchange="updateDisplayDesignation()">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="company" class="text-sm font-medium text-gray-300">Company</label>
+                                            <input type="text" id="company" name="company" class="input-field mt-1" 
+                                                   value="{{ user_data.company if user_data else '' }}"
+                                                   onchange="updateDisplayCompany()">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Address Information Section -->
+            <div class="form-section">
+                <h2 class="text-xl font-bold mb-6 text-white">Address Information</h2>
+                <div class="bg-gray-800 rounded-lg p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="form-group md:col-span-2">
+                            <label for="address" class="text-sm font-medium text-gray-300">Street Address</label>
+                            <input type="text" id="address" name="address" class="input-field mt-1" value="{{ user_data.address if user_data else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="city" class="text-sm font-medium text-gray-300">City</label>
+                            <input type="text" id="city" name="city" class="input-field mt-1" value="{{ user_data.city if user_data else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="state" class="text-sm font-medium text-gray-300">State/Province</label>
+                            <input type="text" id="state" name="state" class="input-field mt-1" value="{{ user_data.state if user_data else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="zipCode" class="text-sm font-medium text-gray-300">ZIP/Postal Code</label>
+                            <input type="text" id="zipCode" name="zipCode" class="input-field mt-1" value="{{ user_data.zip_code if user_data else '' }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="country" class="text-sm font-medium text-gray-300">Country</label>
+                            <input type="text" id="country" name="country" class="input-field mt-1" value="{{ user_data.country if user_data else '' }}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Save Button -->
+            <div class="flex justify-end mt-8">
+                <button type="button" onclick="saveProfile()" class="professional-btn">
+                    <i class="fas fa-save mr-2"></i>
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Profile photo preview functionality
+        function previewProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Please select a valid image file (JPG, PNG, GIF, WEBP)');
+                return;
+            }
+
+            // Validate file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Please select an image smaller than 5MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const profileImage = document.getElementById('profileImage');
+                const defaultIcon = document.getElementById('defaultIcon');
+                
+                profileImage.src = e.target.result;
+                profileImage.classList.remove('hidden');
+                defaultIcon.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Update display name in real-time
+        function updateDisplayName() {
+            const firstName = document.getElementById('firstName').value || 'Your';
+            const lastName = document.getElementById('lastName').value || 'Name';
+            document.getElementById('displayName').textContent = `${firstName} ${lastName}`;
+        }
+
+        // Update display designation in real-time
+        function updateDisplayDesignation() {
+            const jobTitle = document.getElementById('jobTitle').value || 'Client';
+            document.getElementById('displayDesignation').textContent = jobTitle;
+        }
+
+        // Update display company in real-time
+        function updateDisplayCompany() {
+            const company = document.getElementById('company').value || '';
+            document.getElementById('displayCompany').textContent = company;
+        }
+
+        // Enhanced save profile function
+        function saveProfile() {
+            const submitBtn = event.target;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Saving...';
+            submitBtn.disabled = true;
+
+            // Create FormData object to handle file upload
+            const formData = new FormData();
+            
+            // Add form fields
+            formData.append('firstName', document.getElementById('firstName').value);
+            formData.append('lastName', document.getElementById('lastName').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('address', document.getElementById('address').value);
+            formData.append('city', document.getElementById('city').value);
+            formData.append('state', document.getElementById('state').value);
+            formData.append('zipCode', document.getElementById('zipCode').value);
+            formData.append('country', document.getElementById('country').value);
+            formData.append('company', document.getElementById('company').value);
+            formData.append('jobTitle', document.getElementById('jobTitle').value);
+            
+            // Add profile photo if selected
+            const profilePhotoInput = document.getElementById('profilePhotoInput');
+            if (profilePhotoInput.files[0]) {
+                formData.append('profilePhoto', profilePhotoInput.files[0]);
+            }
+            
+            // Send data to server
+            fetch('/api/update-profile', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Profile updated successfully!', 'success');
+                    // Update user name in sidebar if changed
+                    if (data.user_name) {
+                        document.getElementById('userName').textContent = data.user_name;
+                    }
+                } else {
+                    showNotification('Error updating profile: ' + (data.message || 'Unknown error'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showNotification('Error updating profile. Please try again.', 'error');
+            })
+            .finally(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Show notification function
+        function showNotification(message, type = 'success') {
+            // Create notification element if it doesn't exist
+            let notification = document.getElementById('notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'notification';
+                notification.className = 'fixed top-4 right-4 z-50 px-6 py-3 rounded-lg font-medium transition-all duration-300 transform translate-x-full';
+                document.body.appendChild(notification);
+            }
+
+            // Set notification content and style
+            notification.textContent = message;
+            notification.className = `fixed top-4 right-4 z-50 px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
+                type === 'success' 
+                ? 'bg-green-600 text-white' 
+                : 'bg-red-600 text-white'
+            }`;
+
+            // Show notification
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+            }, 3000);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to sign out?')) {
+                fetch('/api/logout', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    // Clear remember me data if logout response indicates to do so
+                    if (data.clear_remember) {
+                        localStorage.removeItem('rememberedEmail');
+                        localStorage.removeItem('rememberMe');
+                    }
+                    if (data.message) {
+                        window.location.href = '/';
+                    }
+                })
+                .catch(error => {
+                    console.error('Logout error:', error);
+                    // Still redirect to home page even if logout API fails
+                    window.location.href = '/';
+                });
+            }
+        }
+        
+        // Theme toggle functionality
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        }
+        
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-theme');
+            } else {
+                document.body.classList.remove('light-theme');
+            }
+        }
+        
+        // Initialize theme when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            
+            // Load user profile data
+            loadProfileData();
+        });
+
+        // Load profile data from server
+        function loadProfileData() {
+            fetch('/api/user-profile')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.profile) {
+                    const profile = data.profile;
+                    
+                    // Populate form fields
+                    if (profile.first_name) document.getElementById('firstName').value = profile.first_name;
+                    if (profile.last_name) document.getElementById('lastName').value = profile.last_name;
+                    if (profile.email) document.getElementById('email').value = profile.email;
+                    if (profile.phone) document.getElementById('phone').value = profile.phone;
+                    if (profile.address) document.getElementById('address').value = profile.address;
+                    if (profile.city) document.getElementById('city').value = profile.city;
+                    if (profile.state) document.getElementById('state').value = profile.state;
+                    if (profile.zip_code) document.getElementById('zipCode').value = profile.zip_code;
+                    if (profile.country) document.getElementById('country').value = profile.country;
+                    if (profile.company) document.getElementById('company').value = profile.company;
+                    if (profile.job_title) document.getElementById('jobTitle').value = profile.job_title;
+                    
+                    // Update display elements
+                    updateDisplayName();
+                    updateDisplayDesignation();
+                    updateDisplayCompany();
+                    
+                    // Load profile photo
+                    if (profile.profile_photo) {
+                        const profileImage = document.getElementById('profileImage');
+                        const defaultIcon = document.getElementById('defaultIcon');
+                        
+                        profileImage.src = profile.profile_photo;
+                        profileImage.classList.remove('hidden');
+                        defaultIcon.classList.add('hidden');
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error loading profile data:', error);
+            });
+        }
+    </script>
+
+    <!-- Mobile sidebar script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let sidebar = document.querySelector('.sidebar');
+            let startX = null;
+            let isOpen = true;
+
+            // Show/hide sidebar for mobile
+            function toggleSidebar(show) {
+                if (show) {
+                    sidebar.style.transform = 'translateX(0)';
+                    isOpen = true;
+                } else {
+                    sidebar.style.transform = 'translateX(-100%)';
+                    isOpen = false;
+                }
+            }
+
+            // Initial state for mobile
+            function checkMobile() {
+                if (window.innerWidth < 900) {
+                    sidebar.style.transition = 'transform 0.3s ease';
+                    toggleSidebar(false);
+                } else {
+                    sidebar.style.transform = 'translateX(0)';
+                }
+            }
+            checkMobile();
+            window.addEventListener('resize', checkMobile);
+
+            // Optional: Add a button to open sidebar on mobile
+            let openBtn = document.createElement('button');
+            openBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            openBtn.style.position = 'fixed';
+            openBtn.style.top = '20px';
+            openBtn.style.left = '20px';
+            openBtn.style.zIndex = '1100';
+            openBtn.style.background = '#A244FF';
+            openBtn.style.color = '#fff';
+            openBtn.style.border = 'none';
+            openBtn.style.borderRadius = '8px';
+            openBtn.style.padding = '10px 14px';
+            openBtn.style.fontSize = '22px';
+            openBtn.style.display = 'none';
+            document.body.appendChild(openBtn);
+
+            function updateBtnVisibility() {
+                openBtn.style.display = (window.innerWidth < 900 && !isOpen) ? 'block' : 'none';
+            }
+            openBtn.addEventListener('click', function () {
+                toggleSidebar(true);
+                updateBtnVisibility();
+            });
+            window.addEventListener('resize', updateBtnVisibility);
+            sidebar.addEventListener('transitionend', updateBtnVisibility);
+            updateBtnVisibility();
+        });
+    </script>
+
+    <!-- Mobile responsive styles -->
+    <style>
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed !important;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 1100;
+                width: 80vw !important;
+                max-width: 320px;
+                height: 100vh;
+                box-shadow: 2px 0 16px rgba(0,0,0,0.12);
+                transition: transform 0.3s cubic-bezier(.4,2,.6,1);
+            }
+            .ml-64 {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,9 @@
+flask
+flask-cors
+numpy
+numpy-stl
+python-utils
+trimesh
+bcrypt
+mysql-connector-python
+razorpay
